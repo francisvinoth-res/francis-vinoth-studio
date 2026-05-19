@@ -1,26 +1,46 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Navbar } from "@/components/Navbar";
+import { Hero } from "@/components/Hero";
+import { About } from "@/components/About";
+import { Skills } from "@/components/Skills";
+import { Projects } from "@/components/Projects";
+import { Academics } from "@/components/Academics";
+import { Resume } from "@/components/Resume";
+import { Creative } from "@/components/Creative";
+import { Contact } from "@/components/Contact";
+import { Footer } from "@/components/Footer";
+import { Cursor } from "@/components/Cursor";
 
 export const Route = createFileRoute("/")({
   component: Index,
+  head: () => ({
+    meta: [
+      { title: "Francis Vinoth — Creative Developer, Editor & Designer" },
+      {
+        name: "description",
+        content:
+          "Portfolio of Francis Vinoth — a creative-tech student crafting cinematic digital experiences across code, video, and design.",
+      },
+      { property: "og:title", content: "Francis Vinoth — Creative Developer" },
+      { property: "og:description", content: "Code. Motion. Design. A cinematic creative-tech portfolio." },
+    ],
+  }),
 });
 
-// IMPORTANT: Replace this placeholder. For sites with multiple pages (About, Services, Contact, etc.),
-// create separate route files (about.tsx, services.tsx, contact.tsx) — don't put all pages in this file.
-function PlaceholderIndex() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
-
 function Index() {
-  return <PlaceholderIndex />;
+  return (
+    <main className="relative">
+      <Cursor />
+      <Navbar />
+      <Hero />
+      <About />
+      <Skills />
+      <Projects />
+      <Academics />
+      <Resume />
+      <Creative />
+      <Contact />
+      <Footer />
+    </main>
+  );
 }
