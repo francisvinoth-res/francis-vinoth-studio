@@ -168,7 +168,7 @@ export function Certificates() {
                 <div className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover/card:opacity-100 transition-opacity duration-500"
                   style={{
                     background:
-                      "radial-gradient(120% 80% at 50% 0%, hsl(var(--neon) / 0.25), transparent 60%)",
+                      "radial-gradient(120% 80% at 50% 0%, color-mix(in oklab, var(--neon) 25%, transparent), transparent 60%)",
                   }}
                 />
 
