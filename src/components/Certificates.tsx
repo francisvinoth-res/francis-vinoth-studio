@@ -161,7 +161,8 @@ export function Certificates() {
             {loop.map((c, i) => (
               <article
                 key={i}
-                className="group/card relative w-[280px] md:w-[340px] shrink-0 rounded-2xl glass border border-white/10 overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:scale-[1.03] hover:border-neon/60 hover:shadow-[0_20px_60px_-15px_hsl(var(--neon)/0.5)]"
+                className="group/card relative w-[280px] md:w-[340px] shrink-0 rounded-2xl glass border border-white/10 overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:scale-[1.03] hover:border-neon/60 hover:shadow-2xl"
+                style={{ ['--tw-shadow-color' as any]: 'var(--neon)' }}
               >
                 {/* Glow border */}
                 <div className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover/card:opacity-100 transition-opacity duration-500"
