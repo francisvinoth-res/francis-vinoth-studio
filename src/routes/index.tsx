@@ -6,7 +6,7 @@ import { Skills } from "@/components/Skills";
 import { Projects } from "@/components/Projects";
 import { Academics } from "@/components/Academics";
 import { Resume } from "@/components/Resume";
-import { Creative } from "@/components/Creative";
+import { Certificates } from "@/components/Certificates";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { Cursor } from "@/components/Cursor";
@@ -38,7 +38,7 @@ function Index() {
       <Projects />
       <Academics />
       <Resume />
-      <Creative />
+      <Certificates />
       <Contact />
       <Footer />
     </main>
