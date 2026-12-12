@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Sparkles, Code2, Film, Palette } from "lucide-react";
+import profilePic from "../assets/profile.webp";
+import { certificates, projects, skills } from "@/data/site";
 
 function Counter({ end, label, suffix = "+" }: { end: number; label: string; suffix?: string }) {
   const [val, setVal] = useState(0);
@@ -54,13 +56,15 @@ export function About() {
             <div className="relative">
               <div className="absolute -inset-4 bg-gradient-to-br from-neon/30 to-electric/30 rounded-3xl blur-2xl" />
               <div className="relative aspect-[4/5] rounded-3xl glass-strong overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-neon/10 via-transparent to-electric/10" />
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="text-9xl font-display font-bold text-neon-gradient opacity-30">FV</div>
-                </div>
-                <div className="absolute bottom-4 left-4 right-4 glass rounded-xl p-3 flex items-center gap-2">
+                <div className="absolute inset-0 bg-gradient-to-br from-neon/10 via-transparent to-electric/10 z-0" />
+                <img
+                  src={profilePic}
+                  alt="Francis Vinoth"
+                  className="absolute inset-0 w-full h-full object-cover z-10"
+                />
+                <div className="absolute bottom-4 left-4 right-4 glass rounded-xl p-3 flex items-center gap-2 z-20">
                   <Sparkles className="w-4 h-4 text-neon" />
-                  <span className="text-xs font-mono">creative.tech.student</span>
+                  <span className="text-xs font-mono">software.developer</span>
                 </div>
               </div>
             </div>
@@ -68,25 +72,28 @@ export function About() {
 
           <div className="md:col-span-3 space-y-6">
             <p className="text-lg text-foreground/90 leading-relaxed">
-              I'm <span className="text-neon font-medium">Francis Vinoth</span> — a creative technology student
-              with an obsession for crafting work that lives at the intersection of <em>logic</em> and{" "}
-              <em>aesthetic</em>.
+              I'm <span className="text-neon font-medium">Francis Vinoth</span> — a software
+              developer and MCA student at SRM Institute of Science and Technology, with a creative
+              side in video editing and event coordination.
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              From building responsive applications and elegant interfaces to cutting cinematic edits and
-              designing event identities, my work spans across code, motion, and brand. Every project — whether
-              a Flutter app or a launch reel — starts with the same question: <em>how do we make this feel
-              unforgettable?</em>
+              I build software with Python, Java and MySQL, and I care about how it feels to use.
+              Alongside development I edit videos in Premiere Pro and lead and coordinate college
+              events, which taught me to ship on deadlines, work with people, and tell a clear
+              story.
             </p>
 
             <div className="flex flex-wrap gap-2 pt-2">
               {[
-                { Icon: Code2, label: "Development" },
+                { Icon: Code2, label: "Software Development" },
                 { Icon: Film, label: "Video Editing" },
-                { Icon: Palette, label: "Design" },
-                { Icon: Sparkles, label: "Branding" },
+                { Icon: Palette, label: "Event Coordination" },
+                { Icon: Sparkles, label: "Leadership" },
               ].map(({ Icon, label }) => (
-                <div key={label} className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass text-xs text-muted-foreground">
+                <div
+                  key={label}
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass text-xs text-muted-foreground"
+                >
                   <Icon className="w-3 h-3 text-neon" />
                   {label}
                 </div>
@@ -94,9 +101,9 @@ export function About() {
             </div>
 
             <div className="grid grid-cols-3 gap-4 pt-6">
-              <Counter end={30} label="Projects" />
-              <Counter end={45} label="Events Designed" />
-              <Counter end={120} label="Creative Works" />
+              <Counter end={projects.length} suffix="" label="Projects" />
+              <Counter end={skills.technical.length} suffix="" label="Tech Skills" />
+              <Counter end={certificates.length} suffix="" label="Certificates Won" />
             </div>
           </div>
         </div>

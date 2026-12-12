@@ -1,13 +1,19 @@
-const skills = [
-  { name: "HTML", level: 95, cat: "Code" },
-  { name: "CSS", level: 92, cat: "Code" },
-  { name: "JavaScript", level: 88, cat: "Code" },
-  { name: "Flutter", level: 82, cat: "Code" },
-  { name: "Firebase", level: 78, cat: "Code" },
-  { name: "UI / UX Design", level: 90, cat: "Design" },
-  { name: "Video Editing", level: 93, cat: "Creative" },
-  { name: "Photoshop", level: 85, cat: "Design" },
-  { name: "Canva", level: 95, cat: "Design" },
+import { Code2, Clapperboard } from "lucide-react";
+import { skills } from "@/data/site";
+
+const groups = [
+  {
+    title: "Technical Skills",
+    caption: "What I build with",
+    Icon: Code2,
+    items: skills.technical,
+  },
+  {
+    title: "Creative Skills",
+    caption: "How I tell the story",
+    Icon: Clapperboard,
+    items: skills.creative,
+  },
 ];
 
 export function Skills() {
@@ -21,27 +27,33 @@ export function Skills() {
           </h2>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {skills.map((s, i) => (
+        <div className="grid md:grid-cols-2 gap-6">
+          {groups.map(({ title, caption, Icon, items }) => (
             <div
-              key={s.name}
-              className="group glass rounded-2xl p-6 hover-glow relative overflow-hidden"
-              style={{ animationDelay: `${i * 60}ms` }}
+              key={title}
+              className="group glass rounded-3xl p-8 hover-glow relative overflow-hidden"
             >
               <div className="absolute inset-0 bg-gradient-to-br from-neon/0 to-electric/0 group-hover:from-neon/10 group-hover:to-electric/10 transition-all duration-500" />
               <div className="relative">
-                <div className="flex items-baseline justify-between mb-4">
-                  <h3 className="font-display text-xl font-semibold">{s.name}</h3>
-                  <span className="font-mono text-xs text-muted-foreground">{s.cat}</span>
+                <div className="flex items-center gap-4 mb-8">
+                  <div className="w-12 h-12 rounded-xl bg-neon/10 flex items-center justify-center">
+                    <Icon className="w-6 h-6 text-neon" />
+                  </div>
+                  <div>
+                    <h3 className="font-display text-2xl font-semibold">{title}</h3>
+                    <p className="font-mono text-xs text-muted-foreground">{caption}</p>
+                  </div>
                 </div>
-                <div className="h-1.5 rounded-full bg-secondary overflow-hidden">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-neon to-electric transition-all duration-1000 ease-out group-hover:shadow-[0_0_12px_var(--neon)]"
-                    style={{ width: `${s.level}%` }}
-                  />
-                </div>
-                <div className="flex justify-end mt-2">
-                  <span className="font-mono text-xs text-neon">{s.level}%</span>
+
+                <div className="flex flex-wrap gap-3">
+                  {items.map((name) => (
+                    <span
+                      key={name}
+                      className="px-4 py-2 rounded-full bg-secondary/70 border border-border text-sm text-foreground hover:border-neon hover:text-neon transition-colors"
+                    >
+                      {name}
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>

@@ -1,22 +1,24 @@
-import { ArrowUp, Github, Linkedin, Instagram, Youtube } from "lucide-react";
+import { ArrowUp, Github, Linkedin, Instagram } from "lucide-react";
+import { contact, profile } from "@/data/site";
 
 export function Footer() {
   return (
     <footer className="relative border-t border-border py-10 px-6">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
         <p className="text-xs font-mono text-muted-foreground tracking-wider">
-          Designed & Developed by <span className="text-neon">Francis Vinoth</span> · © {new Date().getFullYear()}
+          Designed & Developed by <span className="text-neon">{profile.name}</span> · ©{" "}
+          {new Date().getFullYear()}
         </p>
 
         <div className="flex items-center gap-3">
           {[
-            { Icon: Github, href: "https://github.com" },
-            { Icon: Linkedin, href: "https://linkedin.com" },
-            { Icon: Instagram, href: "https://instagram.com" },
-            { Icon: Youtube, href: "https://youtube.com" },
-          ].map(({ Icon, href }, i) => (
+            { Icon: Github, label: "GitHub", href: contact.github },
+            { Icon: Instagram, label: "Instagram", href: contact.instagram },
+            { Icon: Linkedin, label: "LinkedIn", href: contact.linkedin },
+          ].map(({ Icon, label, href }) => (
             <a
-              key={i}
+              key={label}
+              aria-label={label}
               href={href}
               target="_blank"
               rel="noreferrer"

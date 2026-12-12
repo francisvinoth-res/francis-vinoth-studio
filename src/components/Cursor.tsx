@@ -36,7 +36,9 @@ export function Cursor() {
           transform: `translate(${pos.x - 20}px, ${pos.y - 20}px) scale(${hover ? 1.8 : 1})`,
         }}
       >
-        <div className={`w-10 h-10 rounded-full border ${hover ? "border-neon" : "border-foreground/40"} transition-colors`} />
+        <div
+          className={`w-10 h-10 rounded-full border ${hover ? "border-neon" : "border-foreground/40"} transition-colors`}
+        />
       </div>
     </>
   );

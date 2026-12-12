@@ -72,20 +72,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "A cinematic, premium personal portfolio website for Francis Vinoth, showcasing creative and technical skills." },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "A cinematic, premium personal portfolio website for Francis Vinoth, showcasing creative and technical skills." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
-      { name: "twitter:title", content: "Lovable App" },
-      { name: "twitter:description", content: "A cinematic, premium personal portfolio website for Francis Vinoth, showcasing creative and technical skills." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b588f306-50a2-47b6-a15c-9d0154874a86/id-preview-0c718a51--694b4624-5aa0-404c-b602-7c440c2d4a99.lovable.app-1779167766363.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/b588f306-50a2-47b6-a15c-9d0154874a86/id-preview-0c718a51--694b4624-5aa0-404c-b602-7c440c2d4a99.lovable.app-1779167766363.png" },
+      { name: "theme-color", content: "#0a0a0f" },
     ],
     links: [
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
