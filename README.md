@@ -271,7 +271,7 @@ Already built in:
 - Optimised images, lazy loading, favicon
 
 **Important:** `siteUrl` in `src/data/site.ts` must match the real address of the site
-(currently `https://francisvinoth.vercel.app`). If Vercel gives a different address or you add
+(currently `https://francisvinoth-studio.vercel.app`). If Vercel gives a different address or you add
 a custom domain, update it and redeploy.
 
 ### Getting into Google search

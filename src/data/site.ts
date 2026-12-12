@@ -8,7 +8,7 @@
  * The address the site is published at. Used for Google (canonical URL, sitemap.xml, robots.txt)
  * and link previews. Change it if Vercel gives you a different address or you buy a domain.
  */
-export const siteUrl = "https://francisvinoth.vercel.app";
+export const siteUrl = "https://francisvinoth-studio.vercel.app";
 
 export const profile = {
   name: "Francis Vinoth",
