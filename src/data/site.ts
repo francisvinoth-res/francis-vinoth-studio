@@ -39,6 +39,12 @@ export const contact = {
   linkedinHandle: "/in/francisvinoth-softwaredevoloper",
 };
 
+/**
+ * Web3Forms (https://web3forms.com) access key for the contact form. It is meant to be
+ * public. Messages go to the inbox this key was created with, not to `contact.email`.
+ */
+export const web3formsAccessKey = "db44d131-7353-404e-bb3c-92cd0841da54";
+
 /** The resume PDF lives at public/Francis_Vinoth_Resume.pdf */
 export const resume = {
   file: "/Francis_Vinoth_Resume.pdf",

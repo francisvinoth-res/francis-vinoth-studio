@@ -1,6 +1,6 @@
 import { Mail, Phone, Github, Linkedin, Instagram, Send, Loader2 } from "lucide-react";
 import { useState } from "react";
-import { contact } from "@/data/site";
+import { contact, web3formsAccessKey } from "@/data/site";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -19,44 +19,33 @@ export function Contact() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
 
-  // Sends the message to my inbox through FormSubmit (https://formsubmit.co) — no backend needed.
+  // Sends the message to my inbox through Web3Forms (https://web3forms.com) — no backend needed.
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
-
-    // Honeypot: real visitors never fill this hidden field.
-    if (data.get("_honey")) return;
+    data.append("access_key", web3formsAccessKey);
+    data.append("subject", `Portfolio message from ${data.get("name")}`);
+    data.append("from_name", "Portfolio contact form");
 
     setStatus("sending");
     setError("");
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${contact.email}`, {
+      // The visitor's "email" field is used by Web3Forms as the reply-to address.
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name: data.get("name"),
-          email: data.get("email"),
-          message: data.get("message"),
-          _subject: `Portfolio message from ${data.get("name")}`,
-          _replyto: data.get("email"),
-          _template: "table",
-          _captcha: "false",
-        }),
+        body: data,
       });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok || json.success === "false" || json.success === false) {
-        throw new Error(json.message || "Something went wrong.");
+      const json = await res.json();
+      if (!json.success) {
+        console.error("Web3Forms error:", json.message);
+        throw new Error("Web3Forms rejected the message");
       }
       form.reset();
       setStatus("sent");
       setTimeout(() => setStatus("idle"), 5000);
-    } catch (err) {
-      setError(
-        err instanceof Error && err.message
-          ? err.message
-          : `Couldn't send your message. Please email me at ${contact.email}.`,
-      );
+    } catch {
+      setError(`Couldn't send your message. Please email me at ${contact.email}.`);
       setStatus("error");
     }
   }
@@ -119,8 +108,14 @@ export function Contact() {
             onSubmit={onSubmit}
             className="md:col-span-3 glass-strong rounded-3xl p-8 space-y-5"
           >
-            {/* honeypot */}
-            <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" />
+            {/* Honeypot: real visitors never tick this hidden box, so Web3Forms drops bot posts. */}
+            <input
+              type="checkbox"
+              name="botcheck"
+              tabIndex={-1}
+              autoComplete="off"
+              className="hidden"
+            />
 
             <div>
               <label

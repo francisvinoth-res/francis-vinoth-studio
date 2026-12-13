@@ -50,7 +50,7 @@ pre-rendered to static HTML, so it can be hosted for free on Vercel and indexed 
 | Styling      | Tailwind CSS 4, `tw-animate-css`, custom glass / neon utilities          |
 | Icons        | lucide-react                                                             |
 | 3D           | three.js + @react-three/fiber                                            |
-| Contact form | FormSubmit (formsubmit.co), no backend needed                            |
+| Contact form | Web3Forms (web3forms.com), no backend needed                             |
 | Hosting      | Vercel (static)                                                          |
 
 ---
@@ -187,15 +187,14 @@ Use lowercase file names with dashes and no spaces (`poster-making-2026.jpg`, no
 
 ## Contact form (email)
 
-The "Let's Talk" form posts to **FormSubmit** (`https://formsubmit.co/ajax/<email>`), which
-forwards each message to **francisvinoth1115@gmail.com**. The visitor's email is set as
-reply-to, so you can answer directly from Gmail. A hidden honeypot field filters simple spam bots.
+The "Let's Talk" form posts to **Web3Forms** (`https://api.web3forms.com/submit`), which
+emails each message to the inbox the access key was created with. The visitor's email is set as
+reply-to, so you can answer directly from your mail app. A hidden honeypot field filters simple
+spam bots.
 
-**One-time activation:** the first message sent from the live site triggers an activation email
-from FormSubmit to the inbox above. Click the link in it once; after that every message is
-delivered. Check the spam folder if it does not show up.
-
-To change the receiving address, edit `contact.email` in `src/data/site.ts`.
+To change the receiving address, create a new access key for that address at
+[web3forms.com](https://web3forms.com) and replace `web3formsAccessKey` in `src/data/site.ts`.
+Editing `contact.email` only changes the address shown on the site.
 
 ---
 
@@ -355,7 +354,7 @@ To reorder or remove a section, edit the list in `Index()` inside `src/routes/in
 | ------------------------------------ | -------------------------------------------------------------------------------------- |
 | `npm run dev` says no `package.json` | You are in the wrong folder — `cd francis-vinoth-studio` first.                        |
 | Resume / certificate shows 404       | Check the file name in `public/` matches `site.ts` exactly (case-sensitive on Vercel). |
-| Contact form messages not arriving   | Click the FormSubmit activation email (check spam).                                    |
+| Contact form messages not arriving   | Check spam, and that the Web3Forms key is for your inbox.                              |
 | 3D objects not visible               | The browser has "reduce motion" on or no WebGL; the rest of the site still works.      |
 | Google preview shows old image/text  | Previews are cached; use LinkedIn Post Inspector or wait for the cache to refresh.     |
 | Lint shows `␍` (CR) errors           | Line endings; `.prettierrc` uses `endOfLine: auto`, run `npm run format` if needed.    |
